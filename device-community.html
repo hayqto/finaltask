@@ -61,6 +61,17 @@
 </head>
 
 <body>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="shareToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">
+                    🔗 リンクをコピーしました
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
     <!-- ナビゲーションバー -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
@@ -278,10 +289,11 @@
                                     <i class="bi bi-chat"></i>
                                     <span class="d-none d-sm-inline"> コメント (12)</span>
                                 </button>
-                                <button class="btn btn-sm btn-outline-info">
+                                <button class="btn btn-sm btn-outline-info share-btn">
                                     <i class="bi bi-share"></i>
                                     <span class="d-none d-sm-inline"> シェア</span>
                                 </button>
+
                             </div>
                         </div>
                     </div>
@@ -759,7 +771,24 @@
             });
         });
     </script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const shareButtons = document.querySelectorAll(".share-btn");
+  const toastEl = document.getElementById("shareToast");
+  const toast = new bootstrap.Toast(toastEl);
+
+  shareButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      navigator.clipboard.writeText(location.href);
+      toast.show();
+    });
+  });
+});
+</script>
+
     <script type="text/javascript" src="common.js"></script>
+    <script src="sort-toggle.js"></script>
+
 </body>
 
 </html>

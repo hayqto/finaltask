@@ -50,3 +50,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const shareBtn = document.getElementById("shareBtn");
+  const toastEl = document.getElementById("shareToast");
+
+  if (!shareBtn || !toastEl) return;
+
+  const toast = new bootstrap.Toast(toastEl);
+
+  shareBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast.show();
+    } catch (e) {
+      alert("コピーに失敗しました");
+    }
+  });
+});
